@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Victor Rodriguez | IT Portfolio</title>
+  <title>Victor Rodriguez | Industrial IT &amp; Software Portfolio</title>
   <meta name="description" content="Victor Rodriguez - IT support, infrastructure, cybersecurity, and full-stack development portfolio." />
   <meta name="theme-color" content="#0b1220" />
   <style>
@@ -193,6 +193,47 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
     @media (max-width: 920px) { .hero-grid, .two-col, .skills-grid, .stats { grid-template-columns: 1fr; } .hero { padding-top: 42px; } }
     @media (max-width: 680px) { .nav-inner { flex-direction: column; align-items: flex-start; } .nav-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; } .hero-actions .btn { width: 100%; } }
+    :root { --accent:#67e8f9; --accent-2:#a78bfa; --accent-3:#82f2bc; --bg:#060a14; --bg-soft:#0a1325; --card:#0d182b; --card-strong:#101e34; --muted:#afbdd5; --radius:18px; }
+    [data-theme="light"] { --accent:#075985; --accent-2:#5b21b6; --accent-3:#047857; }
+    body { background:radial-gradient(ellipse at 22% 4%, color-mix(in srgb, var(--accent-2) 19%, transparent), transparent 36rem),radial-gradient(ellipse at 80% 18%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 30rem),linear-gradient(var(--bg),var(--bg-soft)); }
+    body::before { z-index:0; opacity:.52; }
+    main,header.hero,.footer { position:relative; }
+    .hero-main { border-top:3px solid var(--accent); }
+    .hero h1 { letter-spacing:-.07em; line-height:.98; max-width:14ch; margin-bottom:1rem; }
+    .gradient-text { background-image:linear-gradient(100deg,var(--accent),var(--accent-2)); }
+    .hero-main .eyebrow { font:600 .68rem/1.5 ui-monospace,monospace; letter-spacing:.06em; border-radius:7px; }
+    .signal-label { font:650 .72rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing:.095em; color:var(--accent); text-transform:uppercase; margin:.2rem 0 .65rem; }
+    .signal-label span { margin-right:.45rem; color:var(--accent-2); }
+    .stats { gap:.55rem; }
+    .stat { border-radius:9px; min-width:0; }
+    .stat strong { font-family:ui-monospace,monospace; font-size:clamp(.9rem,1.6vw,1.35rem); }
+    .hero-actions .btn-primary { color:#06101f; background:linear-gradient(110deg,#67e8f9,#a78bfa); }
+    .lab { padding:clamp(16px,3vw,32px); border-top:2px solid var(--accent-2); }
+    .lab-head { display:flex; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; align-items:end; margin-bottom:1rem; }
+    .lab-head .section-title { margin-bottom:0; }
+    .lab-head>p { margin:0; color:var(--muted); max-width:34ch; }
+    .lab-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; }
+    .lab-grid>input { position:absolute; inline-size:1px; block-size:1px; clip-path:inset(50%); }
+    .lab-grid>label { cursor:pointer; display:grid; gap:.3rem; padding:.8rem .85rem; border:1px solid var(--border); border-radius:10px; background:var(--bg-soft); line-height:1.35; }
+    .lab-grid>label small,.lab-code small { font:700 .65rem/1.35 ui-monospace,monospace; letter-spacing:.06em; color:var(--accent-3); }
+    .lab-grid>label span { font-size:.79rem; color:var(--muted); }
+    .lab-grid>input:checked+label { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb,var(--accent) 8%, var(--bg-soft)); }
+    .lab-grid>input:focus-visible+label, :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .lab-proof { display:none; grid-column:1/-1; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:1.1rem; align-items:stretch; padding:clamp(14px,3vw,26px); border:1px solid var(--border); background:linear-gradient(122deg,var(--bg-soft),color-mix(in srgb,var(--accent-2) 9%,var(--bg-soft))); border-radius:12px; }
+    #track-network:checked~#proof-network,#track-support:checked~#proof-support,#track-apps:checked~#proof-apps,#track-automation:checked~#proof-automation { display:grid; }
+    .lab-proof h3 { margin:0; font-size:clamp(1.15rem,2.5vw,1.65rem); line-height:1.2; }
+    .lab-proof p:not(.signal-label) { color:var(--muted); max-width:58ch; margin:.55rem 0 .8rem; }
+    .lab-proof a { font-weight:700; }
+    .signal-path { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .9rem; }
+    .signal-path span { padding:.3rem .45rem; border:1px solid var(--border); border-radius:5px; color:var(--text); font:600 .68rem/1.4 ui-monospace,monospace; }
+    .lab-code { border:1px solid var(--border); border-left:2px solid var(--accent-2); padding:1rem; border-radius:8px; display:flex; flex-direction:column; justify-content:center; gap:.75rem; background:var(--bg); }
+    .lab-code code { font:.8rem/1.8 ui-monospace,monospace; color:var(--text); overflow-wrap:anywhere; }
+    .skill-group[hidden], [hidden] { display:none !important; }
+    .section, [id^="project-"] { scroll-margin-top:9rem; }
+    .reveal { opacity:1; transform:none; }
+    @media(max-width:720px) { .lab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .lab-proof { grid-template-columns:1fr; } .stats {grid-template-columns:repeat(2,minmax(0,1fr));} .hero h1 { font-size:clamp(2.35rem,10vw,3.7rem); } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
   </style>
 </head>
 <body>
@@ -202,7 +243,7 @@
       <a class="brand" href="#top" aria-label="Victor Rodriguez home"><span class="brand-mark">VR</span><span>Victor Rodriguez</span></a>
       <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#skills-lab">Skills Lab</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#education">Education</a>
@@ -215,23 +256,22 @@
   <header class="hero" id="top">
     <div class="container hero-grid">
       <section class="hero-card hero-main reveal">
-        <span class="eyebrow"><span class="status-dot"></span>IT Support • Infrastructure • Full-Stack Development</span>
-        <h1>Building reliable <span class="gradient-text">systems</span> and practical web apps.</h1>
-        <p class="type-line"><span id="typewriter"></span><span class="cursor">|</span></p>
+        <span class="eyebrow"><span class="status-dot"></span>Industrial IT / End-user support / Full-stack development</span>
+        <h1>From the plant floor to <span class="gradient-text">full-stack apps.</span></h1>
+        <p class="signal-label"><span aria-hidden="true">▰▰▰</span> RICHMOND, TX <span aria-hidden="true">/</span> EN + ES</p>
         <p>
-          Quality Assurance professional and IT graduate with hands-on experience in local IT support,
-          industrial networking, reporting, and web application development. I turn operational needs into practical digital tools.
+          I support people and systems in a 24/7 manufacturing plant, from industrial network troubleshooting to tools that replace paper workflows.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:Vr85609@gmail.com">Email Me</a>
+          <a class="btn btn-primary" href="#skills-lab">Explore Skills Lab ↘</a>
           <a class="btn" href="#projects">View Projects</a>
           <a class="btn" href="./Victor_Rodriguez_Resume.pdf" download="Victor_Rodriguez_Resume.pdf">Download PDF Resume</a>
           <button class="btn" id="copyEmailBtn" type="button">Copy Email</button>
         </div>
         <div class="stats" aria-label="Career highlights">
-          <div class="stat"><strong data-count="5">0</strong><span>Years manufacturing experience</span></div>
-          <div class="stat"><strong data-count="24">0</strong><span>Hour operations mindset</span></div>
-          <div class="stat"><strong data-count="12">0</strong><span>Technologies used</span></div>
+          <div class="stat"><strong>OT + IT</strong><span>Plant-floor support</span></div>
+          <div class="stat"><strong>24/7</strong><span>Production environment</span></div>
+          <div class="stat"><strong>EN / ES</strong><span>Bilingual support</span></div>
           <div class="stat"><strong>2026</strong><span>Purdue Global graduate</span></div>
         </div>
       </section>
@@ -271,20 +311,37 @@
       </div>
     </section>
 
+    <section id="skills-lab" class="section" aria-labelledby="lab-title">
+      <div class="card lab">
+        <header class="lab-head"><div><p class="signal-label">01 / PROOF OF WORK</p><h2 id="lab-title" class="section-title">Skills Lab</h2></div><p>Pick a track to see what I used, what I did, and where to see more.</p></header>
+        <div class="lab-grid" role="group" aria-label="Skill tracks">
+          <input type="radio" name="track" id="track-network" checked><label for="track-network"><small>01 / INFRASTRUCTURE</small><strong>Plant networking</strong><span>SCADA · SNMP · Switches</span></label>
+          <input type="radio" name="track" id="track-support"><label for="track-support"><small>02 / SERVICE</small><strong>Technical support</strong><span>Incident triage · Documentation</span></label>
+          <input type="radio" name="track" id="track-apps"><label for="track-apps"><small>03 / ENGINEERING</small><strong>Full-stack apps</strong><span>React · Express · PostgreSQL</span></label>
+          <input type="radio" name="track" id="track-automation"><label for="track-automation"><small>04 / OPERATIONS</small><strong>Workflow automation</strong><span>Excel · Forms · Reporting</span></label>
+          <article id="proof-network" class="lab-proof"><div><p class="signal-label">Frito-Lay / Local IT support</p><h3>Trace a production network issue</h3><p>I use Wonderware SCADA, SNMP and industrial switches to monitor equipment connectivity and troubleshoot network issues in a 24/7 plant.</p><div class="signal-path"><span>Observe status</span><span>Check connectivity</span><span>Coordinate resolution</span></div><a href="#experience">See plant experience ↗</a></div><div class="lab-code" aria-label="Tools used"><small>TOOLKIT</small><code>Wonderware SCADA<br>SNMP / OID configuration<br>Stratix + Mach102-24T</code></div></article>
+          <article id="proof-support" class="lab-proof"><div><p class="signal-label">On the floor / In the capstone</p><h3>Make recurring issues easier to resolve</h3><p>I support end users and internal applications at Frito-Lay. For Campus FoodToGo, I wrote troubleshooting guidance for sign-in, order validation, and order-status issues.</p><div class="signal-path"><span>Clarify symptoms</span><span>Test the workflow</span><span>Document the fix</span></div><a href="#project-campus">See Campus FoodToGo ↗</a></div><div class="lab-code" aria-label="Tools used"><small>TOOLKIT</small><code>End-user troubleshooting<br>Usability testing<br>Student/vendor guides</code></div></article>
+          <article id="proof-apps" class="lab-proof"><div><p class="signal-label">Built / Tested / Deployed</p><h3>Turn paper audits into guided forms</h3><p>I built a web app with GO/NO-GO checks, required corrective-action notes, audit history and CSV exports. I also published Aqua Arcade, a bilingual offline game app, on Google Play.</p><div class="signal-path"><span>React interface</span><span>Express API</span><span>PostgreSQL records</span></div><a href="#project-psm">See the audit app ↗</a></div><div class="lab-code" aria-label="Tools used"><small>TOOLKIT</small><code>React / JavaScript<br>Node.js / Express<br>PostgreSQL / REST</code></div></article>
+          <article id="proof-automation" class="lab-proof"><div><p class="signal-label">Manufacturing / Reporting</p><h3>Make shift data easier to act on</h3><p>I built Excel dashboards and scorecards for quality reporting and used Microsoft Forms to collect operational data and support training.</p><div class="signal-path"><span>Collect data</span><span>Show trends</span><span>Track actions</span></div><a href="#project-dashboard">See the operations dashboard ↗</a></div><div class="lab-code" aria-label="Tools used"><small>TOOLKIT</small><code>Excel dashboards<br>Microsoft Forms<br>QA documentation</code></div></article>
+        </div>
+      </div>
+    </section>
+
     <section id="skills" class="section reveal">
       <div class="card skills-card">
-        <h2 class="section-title">Technical Skills</h2>
+        <p class="signal-label">02 / TOOLKIT</p><h2 class="section-title">Search by tool or skill</h2>
         <div class="toolbar" aria-label="Skill filters">
-          <input class="search" id="skillSearch" type="search" placeholder="Search skills, for example: React, SQL, SCADA..." />
+          <input class="search" id="skillSearch" type="search" aria-label="Search technical skills" placeholder="Search skills, for example: React, SQL, SCADA..." />
           <button class="btn filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="btn filter-btn" type="button" data-filter="development" aria-pressed="false">Development</button>
           <button class="btn filter-btn" type="button" data-filter="infrastructure" aria-pressed="false">Infrastructure</button>
           <button class="btn filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button>
         </div>
+        <p id="skillStatus" class="signal-label" role="status" hidden></p>
         <div class="skills-grid" id="skillsGrid">
           <div class="skill-group" data-category="infrastructure"><h3>Networking & Infrastructure <span>6</span></h3><div class="chips"><span class="chip">SNMP</span><span class="chip">OID Configuration</span><span class="chip">Stratix Switches</span><span class="chip">Mach102-24T</span><span class="chip">Network Troubleshooting</span><span class="chip">Performance Monitoring</span></div></div>
           <div class="skill-group" data-category="infrastructure"><h3>Systems & Monitoring <span>4</span></h3><div class="chips"><span class="chip">Wonderware SCADA</span><span class="chip">System Monitoring</span><span class="chip">Preventative Maintenance</span><span class="chip">24/7 Infrastructure Support</span></div></div>
-          <div class="skill-group" data-category="security"><h3>Cybersecurity <span>4</span></h3><div class="chips"><span class="chip">Ethical Hacking Fundamentals</span><span class="chip">Vulnerability Assessment Coursework</span><span class="chip">Secure Data Handling</span><span class="chip">Risk Awareness</span></div></div>
+          <div class="skill-group" data-category="security"><h3>Security Fundamentals <span>4</span></h3><div class="chips"><span class="chip">Ethical Hacking Fundamentals</span><span class="chip">Vulnerability Assessment Coursework</span><span class="chip">Secure Data Handling</span><span class="chip">Risk Awareness</span></div></div>
           <div class="skill-group" data-category="development"><h3>Development & Data <span>17</span></h3><div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">PostgreSQL</span><span class="chip">SQL</span><span class="chip">CRUD Operations</span><span class="chip">Excel Dashboards</span><span class="chip">Git & GitHub</span><span class="chip">Vercel</span><span class="chip">Render</span><span class="chip">Microsoft Forms</span><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">C# WinForms</span><span class="chip">Shopify</span><span class="chip">UI / Usability Testing</span></div></div>
         </div>
       </div>
@@ -305,11 +362,11 @@
         <div class="card project-card">
           <h2 class="section-title">Featured Projects</h2>
           <div class="project-grid">
-            <article class="project-item" data-project="arcade" tabindex="0" role="button"><h3>Aqua Arcade</h3><p>Browser-based game application with bilingual interfaces, offline play, and visual effects; prepared Android app updates for Google Play.</p><div class="project-meta"><span class="tag">JavaScript</span><span class="tag">Responsive UI</span><span class="tag">Debugging</span></div></article>
-            <article class="project-item" data-project="campus" tabindex="0" role="button"><h3>Campus FoodToGo — Team Capstone</h3><p>Contributed interface design, UI and usability test planning, prototype documentation, and student/vendor user guidance.</p><div class="project-meta"><span class="tag">UX Design</span><span class="tag">Testing</span><span class="tag">Documentation</span></div></article>
+            <article class="project-item" id="project-arcade" data-project="arcade" tabindex="0" role="button"><h3>Aqua Arcade</h3><p>Published a bilingual Android game app with offline play and responsive interfaces.</p><div class="project-meta"><span class="tag">JavaScript</span><span class="tag">Responsive UI</span><span class="tag">Debugging</span></div></article>
+            <article class="project-item" id="project-campus" data-project="campus" tabindex="0" role="button"><h3>Campus FoodToGo — Team Capstone</h3><p>Designed interface wireframes and wrote a troubleshooting guide for student and vendor users of a simulated ordering app.</p><div class="project-meta"><span class="tag">UX Design</span><span class="tag">Testing</span><span class="tag">Documentation</span></div></article>
             <article class="project-item" data-project="freelance" tabindex="0" role="button"><h3>Small-Business Web Solutions</h3><p>Built business websites and workflow tools, and managed Shopify product organization and storefront improvements for Aquaemoticons LLC.</p><div class="project-meta"><span class="tag">Shopify</span><span class="tag">Web Development</span><span class="tag">GitHub</span></div></article>
-            <article class="project-item" data-project="psm"><h3>PSM Audit Web Application</h3><p>Full-stack audit platform for digitizing manufacturing compliance workflows.</p><div class="project-meta"><span class="tag">React</span><span class="tag">Node</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span></div></article>
-            <article class="project-item" data-project="dashboard"><h3>Modern Operations Dashboard</h3><p>Excel-based reporting dashboard with action tracking and visual status summaries.</p><div class="project-meta"><span class="tag">Excel</span><span class="tag">Dashboards</span><span class="tag">Automation</span></div></article>
+            <article class="project-item" id="project-psm" data-project="psm"><h3>PSM Audit Web Application</h3><p>Digitized manufacturing checks with GO/NO-GO validation, corrective-action notes, signatures, and CSV export.</p><div class="project-meta"><span class="tag">React</span><span class="tag">Node</span><span class="tag">PostgreSQL</span><span class="tag">REST API</span></div></article>
+            <article class="project-item" id="project-dashboard" data-project="dashboard"><h3>Modern Operations Dashboard</h3><p>Excel-based reporting dashboard with action tracking and visual status summaries.</p><div class="project-meta"><span class="tag">Excel</span><span class="tag">Dashboards</span><span class="tag">Automation</span></div></article>
             <article class="project-item" data-project="portfolio"><h3>Interactive Resume Website</h3><p>Responsive portfolio with theme toggle, animations, skill search, and project modals.</p><div class="project-meta"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
           </div>
         </div>
@@ -362,17 +419,6 @@
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-    const state = {
-      typedIndex: 0,
-      charIndex: 0,
-      typingForward: true,
-      phrases: [
-        "I build clean tools for real operational problems.",
-        "I connect infrastructure support with software automation.",
-        "I turn manual processes into trackable digital workflows."
-      ]
-    };
-
     function showToast(message) {
       const toast = $('#toast');
       toast.textContent = message;
@@ -381,60 +427,30 @@
       showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
     }
 
-    function typeWriter() {
-      const target = $('#typewriter');
-      const phrase = state.phrases[state.typedIndex];
-      state.charIndex += state.typingForward ? 1 : -1;
-      target.textContent = phrase.slice(0, state.charIndex);
-      if (state.charIndex === phrase.length) {
-        state.typingForward = false;
-        setTimeout(typeWriter, 1300);
-        return;
-      }
-      if (state.charIndex === 0) {
-        state.typingForward = true;
-        state.typedIndex = (state.typedIndex + 1) % state.phrases.length;
-      }
-      setTimeout(typeWriter, state.typingForward ? 48 : 22);
-    }
-
-    function animateCounters() {
-      $$('.stat strong').forEach(counter => {
-        const target = Number(counter.dataset.count);
-        const isDecimal = String(counter.dataset.count).includes('.');
-        const steps = 45;
-        let current = 0;
-        const increment = target / steps;
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= target) {
-            counter.textContent = isDecimal ? target.toFixed(2) : Math.round(target) + (target === 24 ? '/7' : '+');
-            clearInterval(timer);
-          } else {
-            counter.textContent = isDecimal ? current.toFixed(2) : Math.round(current);
-          }
-        }, 24);
-      });
-    }
-
     function filterSkills() {
+      let count = 0;
       const active = $('.filter-btn[aria-pressed="true"]').dataset.filter;
       const search = $('#skillSearch').value.trim().toLowerCase();
       $$('.skill-group').forEach(group => {
         const categoryMatch = active === 'all' || group.dataset.category === active;
         const textMatch = group.textContent.toLowerCase().includes(search);
         group.hidden = !(categoryMatch && textMatch);
+        if (!group.hidden) count++;
       });
+      const status = $('#skillStatus');
+      status.hidden = active === 'all' && !search;
+      status.textContent = count ? `${count} matching skill ${count === 1 ? 'group' : 'groups'}` : 'No matching skills. Try a different search or select All.';
     }
 
     function setupTheme() {
-      const stored = localStorage.getItem('portfolio-theme');
-      if (stored) document.documentElement.dataset.theme = stored;
+      let stored;
+      try { stored = localStorage.getItem('portfolio-theme'); } catch {}
+      if (stored === 'light' || stored === 'dark') document.documentElement.dataset.theme = stored;
       $('#themeToggle').textContent = document.documentElement.dataset.theme === 'dark' ? '☾' : '☀';
       $('#themeToggle').addEventListener('click', () => {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
-        localStorage.setItem('portfolio-theme', next);
+        try { localStorage.setItem('portfolio-theme', next); } catch {}
         $('#themeToggle').textContent = next === 'dark' ? '☾' : '☀';
       });
     }
@@ -442,8 +458,8 @@
     function setupProjectModal() {
       const modal = $('#projectModal');
       const projects = {
-        arcade: { title: 'Aqua Arcade', subtitle: 'Independent application development project.', bullets: ['Developed and debugged browser games and responsive interfaces.', 'Worked on English/Spanish text, offline functionality, and visual effects.', 'Prepared Android application updates for Google Play submission.'] },
-        campus: { title: 'Campus FoodToGo', subtitle: 'Purdue University Global team capstone.', bullets: ['Contributed wireframes and interface design.', 'Prepared UI/usability test plans for student and vendor workflows.', 'Created prototype summaries and user documentation; the prototype uses simulated payments.'] },
+        arcade: { title: 'Aqua Arcade', subtitle: 'Bilingual Android app published on Google Play.', bullets: ['Developed and debugged browser games and responsive interfaces.', 'Worked on English/Spanish text, offline functionality, and visual effects.', 'Published Aqua Arcade for Android on Google Play.'] },
+        campus: { title: 'Campus FoodToGo', subtitle: 'Purdue University Global team capstone.', bullets: ['Contributed wireframes and interface design.', 'Prepared UI/usability test plans for student and vendor workflows.', 'Wrote troubleshooting guidance for sign-in, order validation and order status. Documented usability test results for the team demo.'] },
         freelance: { title: 'Small-Business Web Solutions', subtitle: 'Independent business and development projects.', bullets: ['Built websites and workflow tools using GitHub and Vercel.', 'Managed Shopify product listings, organization, and storefront improvements.', 'Translated business requirements into practical interfaces and documentation.'] },
         psm: {
           title: 'PSM Audit Web Application',
@@ -466,6 +482,12 @@
         $('#modalTitle').textContent = project.title;
         $('#modalSubtitle').textContent = project.subtitle;
         $('#modalBody').innerHTML = '<ul>' + project.bullets.map(item => `<li>${item}</li>`).join('') + '</ul>';
+        if (card.dataset.project === 'arcade') {
+          const link = document.createElement('a');
+          link.href = 'https://play.google.com/store/apps/details?id=com.aquaemoticons.aquaarcade';
+          link.textContent = 'View Aqua Arcade on Google Play ↗';
+          $('#modalBody').append(link);
+        }
         modal.showModal();
       }));
       $$('.project-item').forEach(card => { card.tabIndex = 0; card.setAttribute('role', 'button'); card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); } }); });
@@ -491,8 +513,7 @@
       setupTheme();
       setupProjectModal();
       setupScrollEffects();
-      typeWriter();
-      animateCounters();
+
 
       $('#copyEmailBtn').addEventListener('click', async () => {
         try {
@@ -511,10 +532,11 @@
       $('#skillSearch').addEventListener('input', filterSkills);
 
       $$('.nav-links a[href^="#"], .hero-actions a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
-        const target = document.querySelector(anchor.getAttribute('href'));
+        const target = document.getElementById(anchor.getAttribute('href').slice(1));
         if (!target) return;
         event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', anchor.getAttribute('href'));
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }));
     });
   </script>
